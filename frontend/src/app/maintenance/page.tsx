@@ -44,7 +44,7 @@ export default function MaintenancePage() {
         <CardHeader>
           <CardTitle className="text-lg font-bold">Tools</CardTitle>
           <CardDescription>
-            Each one asks before it writes anything{st ? `. The script syncs by itself every ${st.settings.syncEvery} min and sends the digest at ${String(st.settings.digestHour).padStart(2, "0")}:00` : ""}.
+            Each one asks before it writes anything{st ? `. The script syncs by itself every ${st.settings.syncEvery} min${st.settings.digestHour < 0 ? "; the digest is off" : ` and sends the digest at ${String(st.settings.digestHour).padStart(2, "0")}:00`}` : ""}.
           </CardDescription>
         </CardHeader>
         <CardContent>

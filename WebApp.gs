@@ -917,7 +917,7 @@ function settingValue_(r, raw) {
   if (k === 'ADMIN_EMAIL' && v && !String(v).split(/[,;\s]+/).filter(Boolean).every(e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))) throw new Error('ADMIN_EMAIL: invalid email address');
   if (k === 'INTERVIEW_CLOSE_DATE') parseCloseDate_(v);
   if (/^RESULT_(NEXT|GROUP)_/.test(k) || k === 'RESULT_REPLACES') resultSettingCheck_(k, v);
-  if (k === 'DIGEST_HOUR' && (v < 0 || v > 23 || v % 1)) throw new Error('DIGEST_HOUR must be a whole number from 0 to 23');
+  if (k === 'DIGEST_HOUR' && (v < -1 || v > 23 || v % 1)) throw new Error('DIGEST_HOUR must be a whole number from 0 to 23, or -1 for off');
   return v;
 }
 

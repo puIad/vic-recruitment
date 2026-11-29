@@ -181,8 +181,8 @@ function installTriggers_(ss) {
   const want = num_(s.SYNC_EVERY_MINUTES, 15);
   const every = allowed.reduce((a, b) => (Math.abs(b - want) < Math.abs(a - want) ? b : a));
   ScriptApp.newTrigger('syncAll').timeBased().everyMinutes(every).create();
-  ScriptApp.newTrigger('sendDailyDigest').timeBased().atHour(Math.max(0, Math.min(23, num_(s.DIGEST_HOUR, 8))))
-    .everyDays(1).inTimezone(s.TIMEZONE).create();
+  if (num_(s.DIGEST_HOUR, 8) >= 0) ScriptApp.newTrigger('sendDailyDigest').timeBased().atHour(Math.min(23, num_(s.DIGEST_HOUR, 8)))
+    .everyDays(1).inTimezone(s.TIMEZONE).create(); // -1 = off
 }
 
 /** The watchdog runs on the Master owner's grant, so it must not share vic.rh's; Setup leaves it alone. Safe to run again. */

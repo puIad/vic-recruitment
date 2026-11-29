@@ -270,7 +270,7 @@ function SetupNote({ k }: { k: string }) {
 function settingOk(s: SettingRow, v: CellValue) {
   const t = String(v).trim(), n = Number(t)
   if (s.kind.type === "number" && (t === "" || isNaN(n))) return false
-  if (s.key === "DIGEST_HOUR" && !(Number.isInteger(n) && n >= 0 && n <= 23)) return false
+  if (s.key === "DIGEST_HOUR" && !(Number.isInteger(n) && n >= -1 && n <= 23)) return false
   return !(s.key === "ADMIN_EMAIL" && t && !emails(t).every((e) => EMAIL.test(e)))
 }
 

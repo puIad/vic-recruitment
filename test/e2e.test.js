@@ -262,6 +262,13 @@ run('__outbox.length = 0; sendDailyDigest()');
 const digest = run('__outbox.find(m => /digest/.test(m.subject))');
 assert(digest && digest.to === 'admin@g.enp.edu.dz');
 console.log('Digest subject:', digest.subject);
+// DIGEST_HOUR -1 = off: the old trigger sends nothing, and Setup installs none
+run('saveSettings_({ DIGEST_HOUR: -1 }); __outbox.length = 0; sendDailyDigest()');
+assert.strictEqual(run('__outbox.filter(m => /digest/.test(m.subject)).length'), 0, 'digest off sends nothing');
+assert.strictEqual(run(`(function () { var t = __triggers.slice(); __triggers.length = 0; installTriggers_(master);
+  var n = __triggers.filter(function (x) { return x.getHandlerFunction() === 'sendDailyDigest'; }).length; __triggers.length = 0; [].push.apply(__triggers, t); return n; })()`), 0, 'no digest trigger');
+assert.throws(() => run('saveSettings_({ DIGEST_HOUR: -2 })'), /-1 for off/);
+run('saveSettings_({ DIGEST_HOUR: 8 })');
 // the whole run only wrote through the script: no hand edit flagged, and the digest's sheet check found nothing
 const flagged = run('master.getSheetByName("Alerts").getDataRange().getValues().filter(r => /MANUAL_EDIT|INTEGRITY/.test(r[3]))');
 assert.strictEqual(JSON.stringify(flagged), '[]', 'false manual-edit / integrity alerts');

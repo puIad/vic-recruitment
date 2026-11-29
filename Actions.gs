@@ -212,6 +212,7 @@ function resolveAlertRows_(sh, rows) {
 /* ---------- daily digest ---------- */
 
 function sendDailyDigest() {
+  if (num_(S_().DIGEST_HOUR, 8) < 0) return console.log(JSON.stringify({ at: 'digest', off: true })); // an old trigger outlives the switch until Setup
   const ctx = runCycle_({ kind: 'digest', pull: true, timing: true, tracker: true, wait: 120000, integrity: 200000 }) || loadCtx_();
   const I = ctx.iv.I, A = ctx.alerts.table.I;
   const count = {}; ctx.iv.data.forEach(r => { count[r[I.Status]] = (count[r[I.Status]] || 0) + 1; });
