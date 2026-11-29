@@ -57,7 +57,7 @@ export default function ConnectionSettings() {
     { icon: FolderOpen, name: "Binome sheets folder", text: "One spreadsheet per binome, made once the binomes are locked.", href: s.links.binomeFolder, status: "Not linked" },
   ]
   const services: Item[] = [
-    { icon: ScrollText, name: "Background tasks", text: `Run on your Google account. They check the sheets every ${s.settings.syncEvery} min and send the daily summary email at ${String(s.settings.digestHour).padStart(2, "0")}:00.`, status: "Running" },
+    { icon: ScrollText, name: "Background tasks", text: `Run on your Google account. They check the sheets every ${s.settings.syncEvery} min${s.settings.digestHour < 0 ? ". The daily summary email is off." : ` and send the daily summary email at ${String(s.settings.digestHour).padStart(2, "0")}:00.`}`, status: "Running" },
     { icon: Globe, name: "This dashboard", text: "Hosted on Vercel. Your Google sign-in stays on the server: this page never handles it.", status: "Running" },
     { icon: Cloud, name: "Google Cloud project", text: "vic-recruitment. Lets the system use Drive and Apps Script. Only ENP accounts can sign in.", status: "ENP only" },
   ]

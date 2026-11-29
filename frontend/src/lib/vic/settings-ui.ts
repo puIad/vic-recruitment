@@ -101,7 +101,7 @@ export const CHOICES: Record<string, Choice[]> = {
   HOURS_NOT_CONTACTED: HOURS,
   HOURS_NO_INTERVIEW_DATE: HOURS,
   HOURS_AFTER_INTERVIEW_NO_FORM: HOURS,
-  DIGEST_HOUR: Array.from({ length: 24 }, (_, h): Choice => [h, String(h).padStart(2, "0") + ":00"]),
+  DIGEST_HOUR: [[-1, "Off", "No digest mail."] as Choice].concat(Array.from({ length: 24 }, (_, h): Choice => [h, String(h).padStart(2, "0") + ":00"])),
   // from Rules.gs screenApplication: an empty answer 60, one word or a non-answer 50, +10 under 10 words in all
   SCREEN_HOLD_AT: [
     [50, "Standard", "Any one weak answer (one word, “idk”, empty) holds it."],
