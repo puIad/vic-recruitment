@@ -1,10 +1,12 @@
 # STATUS — VIC Recruitment 2026
 
-Updated 2026-11-05. Where things stand and what's next. How to work on it: [HANDOFF.md](HANDOFF.md). Everything
+Updated 2026-11-29. Where things stand and what's next. How to work on it: [HANDOFF.md](HANDOFF.md). Everything
 else: [docs/](docs/README.md).
 
 Apps Script + Google Sheets automation of the VIC 2026 recruitment (binomes, registration routing, one sheet per
 binome, interview-form check, alerts), with a dashboard at **https://vic-recruitment.vercel.app**.
+
+**Season over (2026-11-29).** The 2026 recruitment is finished. The result mails went out by hand, outside the app, so Send results was never used. The daily digest is off: Settings › Daily digest at Off (`DIGEST_HOUR = -1`, [#234](https://github.com/puIad/vic-recruitment/pull/234), script @213 / @214), and the old trigger now sends nothing. The timed sync still runs. The last open issues (#230 to #232, security hardening) are closed as not planned. Everything below is history.
 
 **Script @207 / @208 from main `6aaa940` (2026-11-05).** The fixes of the 2026-11-05 audit: Delete application takes the document lock around its row delete ([#224](https://github.com/puIad/vic-recruitment/pull/224), the only script change since @205), rollback refuses versions before @205 ([#223](https://github.com/puIad/vic-recruitment/pull/223)), and nine unused dashboard components and four packages are gone ([#225](https://github.com/puIad/vic-recruitment/pull/225), live on Vercel). The live HEAD matched `e4ba7a6` before the push, and a timed sync ran on the new code three minutes after it. vic-enp's part ([#125](https://github.com/puIad/vic-enp/pull/125): every ticket together capped at 500 a day; [#126](https://github.com/puIad/vic-enp/pull/126): the test mail's join link opens its own page) waits for its merge freeze to end at 00:59 on 6 Nov.
 
